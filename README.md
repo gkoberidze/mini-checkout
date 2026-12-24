@@ -67,6 +67,6 @@ Cart endpoints and order creation use the `x-cart-id` header. A cart is created 
 - **Money:** all stored and transferred monetary values are integer cents; this demo has no tax or shipping rules, so total equals subtotal.
 - **Pricing:** cart and order totals share one pure function, and checkout copies unit prices from the locked product rows rather than trusting request data.
 - **Map:** cart-line merging and shared total calculation use a `Map` keyed by product ID.
-- **Set:** cart reads use a `Set` to detect duplicate product IDs before calculating totals.
+- **Set:** the API accepts one product ID per cart-item request, so a `Set` checks loaded cart lines for duplicate IDs as an integrity guard.
 - **Lock order:** sorting product IDs before row locks gives competing multi-product checkouts a consistent lock order.
 - **With more time:** add user accounts, payment-provider integration, explicit shipping/tax rules, and operational monitoring.
