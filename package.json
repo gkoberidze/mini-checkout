@@ -8,7 +8,8 @@
   ],
   "scripts": {
     "test": "npm run test --workspace server",
-    "lint": "eslint server/src server/test client/src",
+    "build": "npm run build --workspace server && npm run build --workspace client",
+    "lint": "eslint server/src server/test server/scripts db/migrations client/src",
     "format:check": "prettier --check . --ignore-path .prettierignore",
     "format": "prettier --write .",
     "dev:server": "npm run dev --workspace server",
