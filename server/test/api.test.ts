@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import request from "supertest";
@@ -103,6 +104,23 @@ describe("checkout API", () => {
       .send({ quantity: 0 })
       .expect(200);
     expect(zeroQuantityResponse.body.items).toEqual([]);
+  });
+
+  it("creates or reuses the requested client cart id", async () => {
+    const cartId = randomUUID();
+    const firstResponse = await request(app)
+      .get("/cart")
+      .set("x-cart-id", cartId)
+      .expect(200);
+    const secondResponse = await request(app)
+      .get("/cart")
+      .set("x-cart-id", cartId)
+      .expect(200);
+
+    expect(firstResponse.body.cartId).toBe(cartId);
+    expect(secondResponse.body.cartId).toBe(cartId);
+    const carts = await pool.query("SELECT COUNT(*) FROM carts");
+    expect(carts.rows[0].count).toBe("1");
   });
 
   it("rejects invalid quantities and quantities above available stock", async () => {

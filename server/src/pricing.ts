@@ -15,6 +15,11 @@ export function mergeCartLines(lines: readonly PricedLine[]): PricedLine[] {
   for (const line of lines) {
     const existing = linesByProduct.get(line.productId);
     if (existing) {
+      if (existing.unitPriceCents !== line.unitPriceCents) {
+        throw new Error(
+          `Product ${line.productId} has inconsistent unit prices`,
+        );
+      }
       existing.quantity += line.quantity;
     } else {
       linesByProduct.set(line.productId, { ...line });
@@ -25,7 +30,7 @@ export function mergeCartLines(lines: readonly PricedLine[]): PricedLine[] {
 }
 
 export function calculateTotals(lines: readonly PricedLine[]): Totals {
-  const subtotalCents = lines.reduce(
+  const subtotalCents = mergeCartLines(lines).reduce(
     (subtotal, line) => subtotal + line.unitPriceCents * line.quantity,
     0,
   );

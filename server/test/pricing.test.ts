@@ -8,12 +8,17 @@ describe("cart pricing", () => {
       { productId: 2, unitPriceCents: 300, quantity: 1 },
       { productId: 1, unitPriceCents: 125, quantity: 3 },
     ]);
-
     expect(lines).toEqual([
       { productId: 1, unitPriceCents: 125, quantity: 5 },
       { productId: 2, unitPriceCents: 300, quantity: 1 },
     ]);
-    expect(calculateTotals(lines)).toEqual({
+    expect(
+      calculateTotals([
+        { productId: 1, unitPriceCents: 125, quantity: 2 },
+        { productId: 2, unitPriceCents: 300, quantity: 1 },
+        { productId: 1, unitPriceCents: 125, quantity: 3 },
+      ]),
+    ).toEqual({
       subtotalCents: 925,
       totalCents: 925,
     });
@@ -36,5 +41,14 @@ describe("cart pricing", () => {
         },
       ]),
     ).toThrow(RangeError);
+  });
+
+  it("rejects duplicate lines with conflicting server prices", () => {
+    expect(() =>
+      calculateTotals([
+        { productId: 1, unitPriceCents: 100, quantity: 1 },
+        { productId: 1, unitPriceCents: 200, quantity: 1 },
+      ]),
+    ).toThrow("inconsistent unit prices");
   });
 });

@@ -49,7 +49,7 @@ export function createApp(database: Pool = pool): Express {
   });
 
   app.get("/cart", async (request, response) => {
-    const cartId = await getCartId(database, request);
+    const cartId = await getCartId(database, request, true);
     response.json(await readCart(database, cartId));
   });
 
@@ -94,7 +94,11 @@ export function createApp(database: Pool = pool): Express {
   return app;
 }
 
-async function getCartId(database: Pool, request: Request): Promise<string> {
+async function getCartId(
+  database: Pool,
+  request: Request,
+  createIfMissing = false,
+): Promise<string> {
   const headerCartId = request.get("x-cart-id");
   if (!headerCartId) {
     const cartId = randomUUID();
@@ -107,7 +111,10 @@ async function getCartId(database: Pool, request: Request): Promise<string> {
     cartId,
   ]);
   if (cart.rowCount === 0) {
-    throw new ApiError(404, "CART_NOT_FOUND", "Cart was not found.");
+    if (!createIfMissing) {
+      throw new ApiError(404, "CART_NOT_FOUND", "Cart was not found.");
+    }
+    await createCart(database, cartId);
   }
   return cartId;
 }

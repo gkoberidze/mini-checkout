@@ -1,6 +1,6 @@
 import type { Pool } from "pg";
 import { ApiError } from "./errors.js";
-import { calculateTotals, mergeCartLines } from "./pricing.js";
+import { calculateTotals } from "./pricing.js";
 import { withTransaction } from "./db.js";
 
 interface CartRow {
@@ -15,7 +15,10 @@ export async function createCart(
   database: Pool,
   cartId: string,
 ): Promise<void> {
-  await database.query("INSERT INTO carts (id) VALUES ($1)", [cartId]);
+  await database.query(
+    "INSERT INTO carts (id) VALUES ($1) ON CONFLICT (id) DO NOTHING",
+    [cartId],
+  );
 }
 
 export async function readCart(
@@ -44,7 +47,7 @@ export async function readCart(
       quantity: row.quantity,
     };
   });
-  const totals = calculateTotals(mergeCartLines(pricedLines));
+  const totals = calculateTotals(pricedLines);
 
   return {
     cartId,
