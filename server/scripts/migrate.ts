@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "../src/env.js";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runner } from "node-pg-migrate";

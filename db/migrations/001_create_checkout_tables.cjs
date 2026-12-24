@@ -27,25 +27,21 @@ exports.up = (pgm) => {
     },
   });
 
-  pgm.createTable(
-    "cart_items",
-    {
-      cart_id: {
-        type: "uuid",
-        notNull: true,
-        references: "carts",
-        onDelete: "CASCADE",
-      },
-      product_id: {
-        type: "integer",
-        notNull: true,
-        references: "products",
-        onDelete: "RESTRICT",
-      },
-      quantity: { type: "integer", notNull: true },
+  pgm.createTable("cart_items", {
+    cart_id: {
+      type: "uuid",
+      notNull: true,
+      references: "carts",
+      onDelete: "CASCADE",
     },
-    { primaryKey: ["cart_id", "product_id"] },
-  );
+    product_id: {
+      type: "integer",
+      notNull: true,
+      references: "products",
+      onDelete: "RESTRICT",
+    },
+    quantity: { type: "integer", notNull: true },
+  });
   pgm.addConstraint("cart_items", "cart_items_quantity_positive", {
     check: "quantity > 0",
   });
