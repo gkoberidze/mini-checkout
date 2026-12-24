@@ -14,17 +14,17 @@
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
     "pg": "^8.15.6",
-    "zod": "^3.24.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.1",
     "@types/node": "^22.15.3",
     "@types/pg": "^8.11.13",
     "@types/supertest": "^6.0.3",
-    "node-pg-migrate": "^8.0.3",
+    "node-pg-migrate": "^9.0.1",
     "supertest": "^7.1.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.3",
-    "vitest": "^3.1.2"
+    "vitest": "^5.1.2"
   }
 }
