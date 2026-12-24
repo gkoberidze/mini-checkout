@@ -4,7 +4,7 @@ A small full-stack shop demo with a React catalog, a server-owned cart, and a Po
 
 ## Requirements
 
-- Node.js 20 or newer and npm
+- Node.js 20.19+, 22.13+, or 24+ and npm
 - Docker Desktop with Docker Compose
 
 ## Local setup

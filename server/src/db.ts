@@ -38,6 +38,7 @@ export async function withTransaction<T>(
         throw new AggregateError(
           [error, rollbackError],
           "The transaction failed and could not be rolled back.",
+          { cause: rollbackError },
         );
       }
     }

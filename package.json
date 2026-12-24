@@ -16,10 +16,10 @@
     "dev:client": "npm run dev --workspace client"
   },
   "devDependencies": {
-    "@eslint/js": "^9.26.0",
-    "eslint": "^9.26.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
     "globals": "^16.0.0",
     "prettier": "^3.5.3",
-    "typescript-eslint": "^8.31.1"
+    "typescript-eslint": "^8.77.0"
   }
 }
